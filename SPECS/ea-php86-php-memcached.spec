@@ -14,7 +14,10 @@ URL: https://pecl.php.net/package/memcached
 Source: v%{version}.tar.gz
 Source1: memcached.ini
 
-# Upstream 3c73b4f (php-memcached-dev/php-memcached#580), not yet in a release; drop when updating past 3.4.0
+# TODO REMOVE: PHP 8.6 build fix backported from upstream commit 3c73b4f
+#   (https://github.com/php-memcached-dev/php-memcached/pull/580), unreleased as of 3.4.0.
+#   When updating to a release that contains it (3.4.1 or later), delete this Patch0 line,
+#   the matching patch line in the prep section, and SOURCES/0001-Fix-build-on-PHP-8.6.patch.
 Patch0: 0001-Fix-build-on-PHP-8.6.patch
 
 # should be no requires for building this package
@@ -33,6 +36,7 @@ to memcached servers.
 
 %prep
 %setup -n php-memcached-%{version}
+# TODO REMOVE with Patch0 above once upstream releases the PHP 8.6 fix (3.4.1+)
 %patch -P 0 -p1
 
 %build
