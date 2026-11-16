@@ -14,6 +14,9 @@ URL: https://pecl.php.net/package/memcached
 Source: v%{version}.tar.gz
 Source1: memcached.ini
 
+# Upstream 3c73b4f (php-memcached-dev/php-memcached#580), not yet in a release; drop when updating past 3.4.0
+Patch0: 0001-Fix-build-on-PHP-8.6.patch
+
 # should be no requires for building this package
 #Requires: memcached
 Requires: ea-libmemcached
@@ -30,6 +33,7 @@ to memcached servers.
 
 %prep
 %setup -n php-memcached-%{version}
+%patch -P 0 -p1
 
 %build
 set -x
@@ -55,3 +59,4 @@ install -m 644 %{SOURCE1} %{buildroot}/%{ext_prefix}/%{conf_dir}/
 %changelog
 * Mon Nov 16 2026 Julian Brown <julian.brown@webpros.com> - 3.4.0-1
 - EA4-402: Build ea-php86-php-memcached
+- EA4-402: Apply upstream PHP 8.6 build fix (php-memcached#580)
