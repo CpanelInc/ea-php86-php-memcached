@@ -37,7 +37,8 @@ to memcached servers.
 %prep
 %setup -n php-memcached-%{version}
 # TODO REMOVE with Patch0 above once upstream releases the PHP 8.6 fix (3.4.1+)
-%patch -P 0 -p1
+# Keep the old patchN form below: debify (Ubuntu builds) does not recognize the "-P N" form
+%patch0 -p1 -b .php86fix
 
 %build
 set -x
